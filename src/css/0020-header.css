@@ -1,0 +1,37 @@
+/* The title bar and its round buttons */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+header .date {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.iconbtn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.iconbtn.on {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.hdr-actions {
+  display: flex;
+  gap: 8px;
+}

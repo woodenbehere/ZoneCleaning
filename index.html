@@ -14,102 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Zones">
 <style>
-  :root{
-    --bg:#f6f3ee; --card:#fffdf9; --ink:#2b2a27; --muted:#7a756c; --line:#e7e1d6;
-    --brand:#2f6f5e; --zc:#2f6f5e;
-    --radius:16px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#1b1a18; --card:#25231f; --ink:#f1ece4; --muted:#a39d92; --line:#3a3731; }
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  button,input,select{font:inherit;color:inherit}
-  .wrap{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 96px)}
-
-  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-  header h1{margin:0;font-size:1.35rem;letter-spacing:-.01em}
-  header .date{color:var(--muted);font-size:.9rem}
-  .iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;
-    width:42px;height:42px;display:grid;place-items:center;cursor:pointer;font-size:1.1rem}
-  .iconbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .hdr-actions{display:flex;gap:8px}
-
-  .summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
-  .stat .lbl{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
-  .stat .num{font-size:1.4rem;font-weight:700;margin:2px 0 8px}
-  .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
-  .bar>i{display:block;height:100%;background:var(--brand);border-radius:6px;transition:width .3s}
-
-  .zonehead{background:var(--zc);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:14px;
-    display:flex;flex-direction:column;gap:10px}
-  .zonehead .top{display:flex;align-items:center;gap:10px}
-  .zonehead .emoji{font-size:1.8rem}
-  .zonehead h2{margin:0;font-size:1.2rem;line-height:1.2}
-  .zonehead .zn{opacity:.85;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
-  .assign{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:10px;padding:6px 10px}
-  .assign label{font-size:.85rem;opacity:.9;white-space:nowrap}
-  .assign input{flex:1;min-width:0;border:0;background:transparent;color:#fff;outline:none;font-weight:600}
-  .assign input::placeholder{color:rgba(255,255,255,.65);font-weight:400}
-
-  section.list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
-  .lhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
-  .lhead h3{margin:0;font-size:1rem}
-  .lhead .meta{color:var(--muted);font-size:.82rem}
-  .lhead .done-badge{background:var(--zc);color:#fff;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600}
-  .lbar{height:4px;background:var(--line)}
-  .lbar>i{display:block;height:100%;background:var(--zc);transition:width .3s}
-
-  ul{list-style:none;margin:0;padding:0}
-  li.task{border-bottom:1px solid var(--line)}
-  li.task:last-child{border-bottom:0}
-  .row{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;user-select:none;min-height:50px}
-  .row:active{background:rgba(127,127,127,.08)}
-  .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;transition:all .15s}
-  .box svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:all .15s}
-  .checked .box{background:var(--zc);border-color:var(--zc)}
-  .checked .box svg{opacity:1;transform:scale(1)}
-  .partial .box{border-color:var(--zc)}
-  .partial .box::after{content:"";width:10px;height:3px;background:var(--zc);border-radius:2px}
-  .txt{flex:1}
-  .checked>.txt{color:var(--muted);text-decoration:line-through}
-  .count{color:var(--muted);font-size:.8rem}
-  ul.sub .row{padding-left:52px;min-height:44px}
-  ul.sub .box{width:22px;height:22px;border-radius:7px}
-  .del{flex:none;border:0;background:#c0392b;color:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:.95rem}
-  .addrow{display:flex;gap:8px;padding:10px 14px;border-top:1px dashed var(--line)}
-  .addrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px}
-  .addrow button{border:0;background:var(--zc);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
-
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
-    display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
-  nav.tabs button{border:0;background:transparent;padding:6px 2px;border-radius:12px;cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;color:var(--muted);position:relative}
-  nav.tabs button .e{font-size:1.35rem;line-height:1}
-  nav.tabs button.active{color:var(--ink);background:rgba(127,127,127,.12);font-weight:600}
-  nav.tabs button .ring{position:absolute;top:4px;right:calc(50% - 22px);width:10px;height:10px;border-radius:50%;background:var(--line)}
-  nav.tabs button .ring.full{background:#3aa76d}
-  nav.tabs button .ring.some{background:#e0a23f}
-
-  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:22px}
-  footer a{color:var(--muted)}
-
-  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
-  .sheet-bg.open{display:flex}
-  .sheet{background:var(--card);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 20px)}
-  .sheet h3{margin:0 0 12px}
-  .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .opt:last-of-type{border-bottom:0}
-  .opt small{display:block;color:var(--muted)}
-  .opt select,.opt button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;cursor:pointer}
-  .opt button.warn{color:#c0392b}
-  .close{width:100%;margin-top:12px;border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px;font-weight:600;cursor:pointer}
-
-  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);
-    padding:10px 16px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s;z-index:30}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+:root{--bg:#f6f3ee;--card:#fffdf9;--ink:#2b2a27;--muted:#7a756c;--line:#e7e1d6;--brand:#2f6f5e;--zc:#2f6f5e;--radius:16px}@media(prefers-color-scheme:dark){:root{--bg:#1b1a18;--card:#25231f;--ink:#f1ece4;--muted:#a39d92;--line:#3a3731}}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select{font:inherit;color:inherit}.wrap{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 96px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}header h1{margin:0;font-size:1.35rem;letter-spacing:-.01em}header .date{color:var(--muted);font-size:.9rem}.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;font-size:1.1rem}.iconbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.hdr-actions{display:flex;gap:8px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}.stat .lbl{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}.stat .num{font-size:1.4rem;font-weight:700;margin:2px 0 8px}.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--brand);border-radius:6px;transition:width .3s}.zonehead{background:var(--zc);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}.zonehead .top{display:flex;align-items:center;gap:10px}.zonehead .emoji{font-size:1.8rem}.zonehead h2{margin:0;font-size:1.2rem;line-height:1.2}.zonehead .zn{opacity:.85;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}.assign{display:flex;align-items:center;gap:8px;background:#ffffff29;border-radius:10px;padding:6px 10px}.assign label{font-size:.85rem;opacity:.9;white-space:nowrap}.assign input{flex:1;min-width:0;border:0;background:transparent;color:#fff;outline:none;font-weight:600}.assign input::placeholder{color:#ffffffa6;font-weight:400}section.list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}.lhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}.lhead h3{margin:0;font-size:1rem}.lhead .meta{color:var(--muted);font-size:.82rem}.lhead .done-badge{background:var(--zc);color:#fff;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600}.lbar{height:4px;background:var(--line)}.lbar>i{display:block;height:100%;background:var(--zc);transition:width .3s}ul{list-style:none;margin:0;padding:0}li.task{border-bottom:1px solid var(--line)}li.task:last-child{border-bottom:0}.row{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;user-select:none;min-height:50px}.row:active{background:#7f7f7f14}.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;transition:all .15s}.box svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:all .15s}.checked .box{background:var(--zc);border-color:var(--zc)}.checked .box svg{opacity:1;transform:scale(1)}.partial .box{border-color:var(--zc)}.partial .box:after{content:"";width:10px;height:3px;background:var(--zc);border-radius:2px}.txt{flex:1}.checked>.txt{color:var(--muted);text-decoration:line-through}.count{color:var(--muted);font-size:.8rem}ul.sub .row{padding-left:52px;min-height:44px}ul.sub .box{width:22px;height:22px;border-radius:7px}.del{flex:none;border:0;background:#c0392b;color:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:.95rem}.addrow{display:flex;gap:8px;padding:10px 14px;border-top:1px dashed var(--line)}.addrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px}.addrow button{border:0;background:var(--zc);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:5}nav.tabs button{border:0;background:transparent;padding:6px 2px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;color:var(--muted);position:relative}nav.tabs button .e{font-size:1.35rem;line-height:1}nav.tabs button.active{color:var(--ink);background:#7f7f7f1f;font-weight:600}nav.tabs button .ring{position:absolute;top:4px;right:calc(50% - 22px);width:10px;height:10px;border-radius:50%;background:var(--line)}nav.tabs button .ring.full{background:#3aa76d}nav.tabs button .ring.some{background:#e0a23f}footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:22px}footer a{color:var(--muted)}.sheet-bg{position:fixed;inset:0;background:#00000073;display:none;align-items:flex-end;justify-content:center;z-index:20}.sheet-bg.open{display:flex}.sheet{background:var(--card);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 20px)}.sheet h3{margin:0 0 12px}.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.opt:last-of-type{border-bottom:0}.opt small{display:block;color:var(--muted)}.opt select,.opt button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;cursor:pointer}.opt button.warn{color:#c0392b}.close{width:100%;margin-top:12px;border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px;font-weight:600;cursor:pointer}.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s;z-index:30}.toast.show{opacity:1;transform:translate(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -134,7 +39,7 @@
   <main id="main"></main>
 
   <footer>
-    Parden Web Apps ·
+    Parden Web Apps · <span id="appVersion">v2</span> ·
     <a href="mailto:jdparden@gmail.com?subject=Zone%20Cleaning">Email</a> ·
     <a href="https://venmo.com/u/James-Parden" target="_blank" rel="noopener">Donate via Venmo</a>
   </footer>
@@ -174,254 +79,35 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const DEFAULT_ZONES = [
-  { id:'z1', name:'Kitchen', icon:'🍽️', color:'#d4683a',
-    daily:[
-      'Load / unload dishes','Handwash extra dishes','Put up clean dishes','Wipe down stove',
-      'Wipe down countertop','Wipe down appliances','Clean out sink','Sweep kitchen'],
-    weekly:['Clean fridge','Toss old food','Wipe down fridge'] },
-  { id:'z2', name:'Bathroom', icon:'🛁', color:'#3a7ca5',
-    daily:[
-      'Clean mirror','Wipe down sink and countertop','Wipe down shower','Wipe down wall around toilet',
-      'Wipe down toilet','Clean inside toilet','Sweep floor','Change trash as needed'],
-    weekly:[
-      'Wash bathroom rugs',
-      {t:'Clean windows', sub:['Front door','Living room','Bedroom']},
-      {t:'Dust', sub:['Fans (living room and kitchen)','Entertainment center','Bookshelves','Fireplace mantle','Couch tables and piano','Pictures']}] },
-  { id:'z3', name:'Dining / Living Room & Floors', short:'Living', icon:'🛋️', color:'#7a5ea8',
-    daily:[
-      'Clear table','Wipe down snack bar and table','Wipe down barstools and chairs','Tidy table and wipe S&P shakers',
-      'Sweep under snack bar and table','Sweep dining area','Tidy living room and fold blankets','Sweep living room area',
-      'Sweep entryway area','Vacuum living room rug'],
-    weekly:[
-      'Wipe down stair railing','Vacuum stairs','Wipe down stairs','Vacuum baseboards','Wipe down baseboards',
-      'Vacuum living room rug','Shampoo living room rug','Spray living room rug'] },
-  { id:'z4', name:'Outside', icon:'🐓', color:'#3f8a4e',
-    daily:[
-      'Sweep out the shop / garage','Tidy up the front porch','Sweep out the front porch','Tidy up the back porch',
-      'Sweep out the back porch','Tidy up the back patio','Sweep out the back patio','Water the plants','Walk the dog',
-      {t:'Feed and water the animals', sub:['Cat','Dogs','Chickens','Pigs']}],
-    weekly:['Wipe down the inside of the car windows','Wipe down the inside of the car','Vacuum the car inside'] }
-];
-
-const LS = 'zoneCleaning.v1';
-const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const $ = s => document.querySelector(s);
-const pad = n => String(n).padStart(2,'0');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let uid = Date.now();
-const newId = () => 't' + (uid++).toString(36);
-
-function buildDefaults(){
-  return DEFAULT_ZONES.map(z => {
-    const mk = (arr, f) => arr.map((x,i) => typeof x === 'string'
-      ? { id:`${z.id}${f}${i}`, t:x }
-      : { id:`${z.id}${f}${i}`, t:x.t, sub:x.sub.map((s,j)=>({ id:`${z.id}${f}${i}_${j}`, t:s })) });
-    return { id:z.id, name:z.name, short:z.short||z.name, icon:z.icon, color:z.color, daily:mk(z.daily,'d'), weekly:mk(z.weekly,'w') };
-  });
-}
-
-function load(){
-  try { const s = JSON.parse(localStorage.getItem(LS)); if (s && s.zones) return s; } catch(e){}
-  return { zones:buildDefaults(), names:{}, weekStart:0, daily:{key:'',done:{}}, weekly:{key:'',done:{}}, active:'z1' };
-}
-let state = load();
-let editing = false;
-function save(){ try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e){} }
-
-function dayKey(d = new Date()){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
-function weekKey(d = new Date()){
-  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  x.setDate(x.getDate() - ((x.getDay() - state.weekStart + 7) % 7));
-  return dayKey(x);
-}
-function rollover(){
-  const dk = dayKey(), wk = weekKey();
-  let changed = false;
-  if (state.daily.key !== dk){ state.daily = { key:dk, done:{} }; changed = true; }
-  if (state.weekly.key !== wk){ state.weekly = { key:wk, done:{} }; changed = true; }
-  if (changed) save();
-}
-
-const leaves = list => list.flatMap(t => t.sub && t.sub.length ? t.sub : [t]);
-function tally(list, done){
-  const L = leaves(list);
-  return { done: L.filter(x => done[x.id]).length, total: L.length };
-}
-const pct = (a,b) => b ? Math.round(a/b*100) : 0;
-
-function render(){
-  rollover();
-  const now = new Date();
-  $('#date').textContent = now.toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
-
-  // Summary
-  let dD=0,dT=0,wD=0,wT=0;
-  state.zones.forEach(z => {
-    const a = tally(z.daily, state.daily.done), b = tally(z.weekly, state.weekly.done);
-    dD+=a.done; dT+=a.total; wD+=b.done; wT+=b.total;
-  });
-  $('#dayNum').textContent = `${dD}/${dT}`; $('#dayBar').style.width = pct(dD,dT)+'%';
-  $('#wkNum').textContent = `${wD}/${wT}`;  $('#wkBar').style.width = pct(wD,wT)+'%';
-
-  // Tabs
-  $('#tabs').innerHTML = state.zones.map((z,i) => {
-    const a = tally(z.daily, state.daily.done);
-    const cls = a.total && a.done === a.total ? 'full' : a.done ? 'some' : '';
-    return `<button data-tab="${z.id}" class="${z.id===state.active?'active':''}">
-      <span class="ring ${cls}"></span><span class="e">${z.icon}</span>Zone ${i+1}<br>${esc(z.short)}</button>`;
-  }).join('');
-
-  // Zone view
-  const zi = Math.max(0, state.zones.findIndex(z => z.id === state.active));
-  const z = state.zones[zi];
-  document.documentElement.style.setProperty('--zc', z.color);
-  const resetDay = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][state.weekStart];
-
-  $('#main').innerHTML = `
+const DEFAULT_ZONES=[{id:"z1",name:"Kitchen",icon:"🍽️",color:"#d4683a",daily:["Load / unload dishes","Handwash extra dishes","Put up clean dishes","Wipe down stove","Wipe down countertop","Wipe down appliances","Clean out sink","Sweep kitchen"],weekly:["Clean fridge","Toss old food","Wipe down fridge"]},{id:"z2",name:"Bathroom",icon:"🛁",color:"#3a7ca5",daily:["Clean mirror","Wipe down sink and countertop","Wipe down shower","Wipe down wall around toilet","Wipe down toilet","Clean inside toilet","Sweep floor","Change trash as needed"],weekly:["Wash bathroom rugs",{t:"Clean windows",sub:["Front door","Living room","Bedroom"]},{t:"Dust",sub:["Fans (living room and kitchen)","Entertainment center","Bookshelves","Fireplace mantle","Couch tables and piano","Pictures"]}]},{id:"z3",name:"Dining / Living Room & Floors",short:"Living",icon:"🛋️",color:"#7a5ea8",daily:["Clear table","Wipe down snack bar and table","Wipe down barstools and chairs","Tidy table and wipe S&P shakers","Sweep under snack bar and table","Sweep dining area","Tidy living room and fold blankets","Sweep living room area","Sweep entryway area","Vacuum living room rug"],weekly:["Wipe down stair railing","Vacuum stairs","Wipe down stairs","Vacuum baseboards","Wipe down baseboards","Vacuum living room rug","Shampoo living room rug","Spray living room rug"]},{id:"z4",name:"Outside",icon:"🐓",color:"#3f8a4e",daily:["Sweep out the shop / garage","Tidy up the front porch","Sweep out the front porch","Tidy up the back porch","Sweep out the back porch","Tidy up the back patio","Sweep out the back patio","Water the plants","Walk the dog",{t:"Feed and water the animals",sub:["Cat","Dogs","Chickens","Pigs"]}],weekly:["Wipe down the inside of the car windows","Wipe down the inside of the car","Vacuum the car inside"]}],LS="zoneCleaning.v1",CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',$=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0"),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);let uid=Date.now();const newId=()=>"t"+(uid++).toString(36);function buildDefaults(){return DEFAULT_ZONES.map(z=>{const mk=(arr,f)=>arr.map((x,i)=>typeof x=="string"?{id:`${z.id}${f}${i}`,t:x}:{id:`${z.id}${f}${i}`,t:x.t,sub:x.sub.map((s,j)=>({id:`${z.id}${f}${i}_${j}`,t:s}))});return{id:z.id,name:z.name,short:z.short||z.name,icon:z.icon,color:z.color,daily:mk(z.daily,"d"),weekly:mk(z.weekly,"w")}})}function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.zones)return s}catch{}return{zones:buildDefaults(),names:{},weekStart:0,daily:{key:"",done:{}},weekly:{key:"",done:{}},active:"z1"}}let state=load(),editing=!1;function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch{}}function dayKey(d=new Date){return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}function weekKey(d=new Date){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return x.setDate(x.getDate()-(x.getDay()-state.weekStart+7)%7),dayKey(x)}function rollover(){const dk=dayKey(),wk=weekKey();let changed=!1;state.daily.key!==dk&&(state.daily={key:dk,done:{}},changed=!0),state.weekly.key!==wk&&(state.weekly={key:wk,done:{}},changed=!0),changed&&save()}const leaves=list=>list.flatMap(t=>t.sub&&t.sub.length?t.sub:[t]);function tally(list,done){const L=leaves(list);return{done:L.filter(x=>done[x.id]).length,total:L.length}}const pct=(a,b)=>b?Math.round(a/b*100):0;function render(){rollover();const now=new Date;$("#date").textContent=now.toLocaleDateString(void 0,{weekday:"long",month:"long",day:"numeric"});let dD=0,dT=0,wD=0,wT=0;state.zones.forEach(z2=>{const a=tally(z2.daily,state.daily.done),b=tally(z2.weekly,state.weekly.done);dD+=a.done,dT+=a.total,wD+=b.done,wT+=b.total}),$("#dayNum").textContent=`${dD}/${dT}`,$("#dayBar").style.width=pct(dD,dT)+"%",$("#wkNum").textContent=`${wD}/${wT}`,$("#wkBar").style.width=pct(wD,wT)+"%",$("#tabs").innerHTML=state.zones.map((z2,i)=>{const a=tally(z2.daily,state.daily.done),cls=a.total&&a.done===a.total?"full":a.done?"some":"";return`<button data-tab="${z2.id}" class="${z2.id===state.active?"active":""}">
+      <span class="ring ${cls}"></span><span class="e">${z2.icon}</span>Zone ${i+1}<br>${esc(z2.short)}</button>`}).join("");const zi=Math.max(0,state.zones.findIndex(z2=>z2.id===state.active)),z=state.zones[zi];document.documentElement.style.setProperty("--zc",z.color);const resetDay=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][state.weekStart];$("#main").innerHTML=`
     <div class="zonehead">
       <div class="top"><span class="emoji">${z.icon}</span>
         <div><div class="zn">Zone ${zi+1}</div><h2>${esc(z.name)}</h2></div></div>
       <div class="assign"><label for="who">Assigned to</label>
-        <input id="who" placeholder="Tap to add a name" value="${esc(state.names[z.id]||'')}" maxlength="30"></div>
+        <input id="who" placeholder="Tap to add a name" value="${esc(state.names[z.id]||"")}" maxlength="30"></div>
     </div>
-    ${listHTML(z, 'daily', 'Daily', 'Resets each morning')}
-    ${listHTML(z, 'weekly', 'Weekly', 'Resets ' + resetDay)}`;
-}
-
-function listHTML(z, freq, title, note){
-  const done = state[freq].done;
-  const { done:d, total:t } = tally(z[freq], done);
-  const complete = t && d === t;
-  const items = z[freq].map(task => {
-    if (task.sub && task.sub.length){
-      const sd = task.sub.filter(s => done[s.id]).length, st = task.sub.length;
-      const cls = sd === st ? 'checked' : sd ? 'partial' : '';
-      return `<li class="task">
-        <div class="row ${cls}" data-group="${task.id}" data-freq="${freq}">
+    ${listHTML(z,"daily","Daily","Resets each morning")}
+    ${listHTML(z,"weekly","Weekly","Resets "+resetDay)}`}function listHTML(z,freq,title,note){const done=state[freq].done,{done:d,total:t}=tally(z[freq],done),complete=t&&d===t,items=z[freq].map(task=>{if(task.sub&&task.sub.length){const sd=task.sub.filter(s=>done[s.id]).length,st=task.sub.length;return`<li class="task">
+        <div class="row ${sd===st?"checked":sd?"partial":""}" data-group="${task.id}" data-freq="${freq}">
           <span class="box">${CHECK}</span><span class="txt">${esc(task.t)}</span>
-          <span class="count">${sd}/${st}</span>${editing?`<button class="del" data-del="${task.id}" data-freq="${freq}">✕</button>`:''}
+          <span class="count">${sd}/${st}</span>${editing?`<button class="del" data-del="${task.id}" data-freq="${freq}">✕</button>`:""}
         </div>
-        <ul class="sub">${task.sub.map(s => `
-          <li><div class="row ${done[s.id]?'checked':''}" data-leaf="${s.id}" data-freq="${freq}">
+        <ul class="sub">${task.sub.map(s=>`
+          <li><div class="row ${done[s.id]?"checked":""}" data-leaf="${s.id}" data-freq="${freq}">
             <span class="box">${CHECK}</span><span class="txt">${esc(s.t)}</span>
-            ${editing?`<button class="del" data-del="${s.id}" data-parent="${task.id}" data-freq="${freq}">✕</button>`:''}
-          </div></li>`).join('')}
-        </ul></li>`;
-    }
-    return `<li class="task"><div class="row ${done[task.id]?'checked':''}" data-leaf="${task.id}" data-freq="${freq}">
+            ${editing?`<button class="del" data-del="${s.id}" data-parent="${task.id}" data-freq="${freq}">✕</button>`:""}
+          </div></li>`).join("")}
+        </ul></li>`}return`<li class="task"><div class="row ${done[task.id]?"checked":""}" data-leaf="${task.id}" data-freq="${freq}">
       <span class="box">${CHECK}</span><span class="txt">${esc(task.t)}</span>
-      ${editing?`<button class="del" data-del="${task.id}" data-freq="${freq}">✕</button>`:''}
-    </div></li>`;
-  }).join('');
-
-  return `<section class="list">
+      ${editing?`<button class="del" data-del="${task.id}" data-freq="${freq}">✕</button>`:""}
+    </div></li>`}).join("");return`<section class="list">
     <div class="lhead"><div><h3>${title}</h3><div class="meta">${note}</div></div>
-      ${complete ? '<span class="done-badge">✓ All done</span>' : `<span class="meta">${d} of ${t}</span>`}</div>
+      ${complete?'<span class="done-badge">✓ All done</span>':`<span class="meta">${d} of ${t}</span>`}</div>
     <div class="lbar"><i style="width:${pct(d,t)}%"></i></div>
-    <ul>${items || '<li class="task"><div class="row"><span class="txt" style="color:var(--muted)">No tasks</span></div></li>'}</ul>
-    ${editing ? `<form class="addrow" data-add="${freq}"><input placeholder="Add a ${title.toLowerCase()} task" maxlength="80"><button>Add</button></form>` : ''}
-  </section>`;
-}
-
-function activeZone(){ return state.zones.find(z => z.id === state.active) || state.zones[0]; }
-
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800);
-}
-
-// Events
-document.addEventListener('click', e => {
-  const tab = e.target.closest('[data-tab]');
-  if (tab){ state.active = tab.dataset.tab; save(); render(); window.scrollTo({top:0, behavior:'smooth'}); return; }
-
-  const del = e.target.closest('[data-del]');
-  if (del){
-    e.stopPropagation();
-    const z = activeZone(), list = z[del.dataset.freq];
-    if (del.dataset.parent){
-      const p = list.find(t => t.id === del.dataset.parent);
-      p.sub = p.sub.filter(s => s.id !== del.dataset.del);
-      if (!p.sub.length) delete p.sub;
-    } else {
-      z[del.dataset.freq] = list.filter(t => t.id !== del.dataset.del);
-    }
-    save(); render(); return;
-  }
-
-  const leaf = e.target.closest('[data-leaf]');
-  if (leaf && !editing){
-    const done = state[leaf.dataset.freq].done, id = leaf.dataset.leaf;
-    if (done[id]) delete done[id]; else done[id] = true;
-    save(); celebrate(leaf.dataset.freq); render(); return;
-  }
-
-  const grp = e.target.closest('[data-group]');
-  if (grp && !editing){
-    const freq = grp.dataset.freq, done = state[freq].done;
-    const task = activeZone()[freq].find(t => t.id === grp.dataset.group);
-    const all = task.sub.every(s => done[s.id]);
-    task.sub.forEach(s => { if (all) delete done[s.id]; else done[s.id] = true; });
-    save(); celebrate(freq); render(); return;
-  }
-});
-
-function celebrate(freq){
-  const z = activeZone(), { done, total } = tally(z[freq], state[freq].done);
-  if (total && done === total){
-    toast(`${z.icon} ${z.short} ${freq} list done!`);
-    if (navigator.vibrate) navigator.vibrate(40);
-  }
-}
-
-document.addEventListener('submit', e => {
-  const f = e.target.closest('[data-add]'); if (!f) return;
-  e.preventDefault();
-  const v = f.querySelector('input').value.trim(); if (!v) return;
-  activeZone()[f.dataset.add].push({ id:newId(), t:v });
-  save(); render();
-  const again = document.querySelector(`[data-add="${f.dataset.add}"] input`); if (again) again.focus();
-});
-
-document.addEventListener('input', e => {
-  if (e.target.id === 'who'){ state.names[state.active] = e.target.value; save(); }
-});
-
-$('#editBtn').onclick = () => {
-  editing = !editing; $('#editBtn').classList.toggle('on', editing);
-  toast(editing ? 'Edit mode: add or remove tasks' : 'Edits saved'); render();
-};
-
-// Settings sheet
-const sheet = $('#sheet');
-$('#setBtn').onclick = () => { $('#weekStart').value = state.weekStart; sheet.classList.add('open'); };
-$('#closeSheet').onclick = () => sheet.classList.remove('open');
-sheet.onclick = e => { if (e.target === sheet) sheet.classList.remove('open'); };
-$('#weekStart').onchange = e => { state.weekStart = +e.target.value; state.weekly.key = weekKey(); save(); render(); };
-$('#rotateBtn').onclick = () => {
-  const ids = state.zones.map(z => z.id), old = { ...state.names }, n = {};
-  ids.forEach((id,i) => { n[ids[(i+1) % ids.length]] = old[id] || ''; });
-  state.names = n; save(); render(); toast('Zones rotated');
-};
-$('#clearDay').onclick = () => { state.daily.done = {}; save(); render(); toast("Today's checks cleared"); };
-$('#clearWeek').onclick = () => { state.weekly.done = {}; save(); render(); toast("This week's checks cleared"); };
-$('#restore').onclick = () => {
-  if (!confirm('Restore the original task lists? Your added or removed tasks will be undone.')) return;
-  state.zones = buildDefaults(); save(); render(); toast('Original lists restored');
-};
-
-// Auto-reset at midnight / when reopened
-setInterval(() => { if (state.daily.key !== dayKey() || state.weekly.key !== weekKey()) render(); }, 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
-
-// PWA install + offline
-let deferred;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
-$('#installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').hidden = true; };
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
-
-render();
+    <ul>${items||'<li class="task"><div class="row"><span class="txt" style="color:var(--muted)">No tasks</span></div></li>'}</ul>
+    ${editing?`<form class="addrow" data-add="${freq}"><input placeholder="Add a ${title.toLowerCase()} task" maxlength="80"><button>Add</button></form>`:""}
+  </section>`}function activeZone(){return state.zones.find(z=>z.id===state.active)||state.zones[0]}function toast(msg){const t=$("#toast");t.textContent=msg,t.classList.add("show"),clearTimeout(toast._t),toast._t=setTimeout(()=>t.classList.remove("show"),1800)}document.addEventListener("click",e=>{const tab=e.target.closest("[data-tab]");if(tab){state.active=tab.dataset.tab,save(),render(),window.scrollTo({top:0,behavior:"smooth"});return}const del=e.target.closest("[data-del]");if(del){e.stopPropagation();const z=activeZone(),list=z[del.dataset.freq];if(del.dataset.parent){const p=list.find(t=>t.id===del.dataset.parent);p.sub=p.sub.filter(s=>s.id!==del.dataset.del),p.sub.length||delete p.sub}else z[del.dataset.freq]=list.filter(t=>t.id!==del.dataset.del);save(),render();return}const leaf=e.target.closest("[data-leaf]");if(leaf&&!editing){const done=state[leaf.dataset.freq].done,id=leaf.dataset.leaf;done[id]?delete done[id]:done[id]=!0,save(),celebrate(leaf.dataset.freq),render();return}const grp=e.target.closest("[data-group]");if(grp&&!editing){const freq=grp.dataset.freq,done=state[freq].done,task=activeZone()[freq].find(t=>t.id===grp.dataset.group),all=task.sub.every(s=>done[s.id]);task.sub.forEach(s=>{all?delete done[s.id]:done[s.id]=!0}),save(),celebrate(freq),render();return}});function celebrate(freq){const z=activeZone(),{done,total}=tally(z[freq],state[freq].done);total&&done===total&&(toast(`${z.icon} ${z.short} ${freq} list done!`),navigator.vibrate&&navigator.vibrate(40))}document.addEventListener("submit",e=>{const f=e.target.closest("[data-add]");if(!f)return;e.preventDefault();const v=f.querySelector("input").value.trim();if(!v)return;activeZone()[f.dataset.add].push({id:newId(),t:v}),save(),render();const again=document.querySelector(`[data-add="${f.dataset.add}"] input`);again&&again.focus()}),document.addEventListener("input",e=>{e.target.id==="who"&&(state.names[state.active]=e.target.value,save())}),$("#editBtn").onclick=()=>{editing=!editing,$("#editBtn").classList.toggle("on",editing),toast(editing?"Edit mode: add or remove tasks":"Edits saved"),render()};const sheet=$("#sheet");$("#setBtn").onclick=()=>{$("#weekStart").value=state.weekStart,sheet.classList.add("open")},$("#closeSheet").onclick=()=>sheet.classList.remove("open"),sheet.onclick=e=>{e.target===sheet&&sheet.classList.remove("open")},$("#weekStart").onchange=e=>{state.weekStart=+e.target.value,state.weekly.key=weekKey(),save(),render()},$("#rotateBtn").onclick=()=>{const ids=state.zones.map(z=>z.id),old={...state.names},n={};ids.forEach((id,i)=>{n[ids[(i+1)%ids.length]]=old[id]||""}),state.names=n,save(),render(),toast("Zones rotated")},$("#clearDay").onclick=()=>{state.daily.done={},save(),render(),toast("Today's checks cleared")},$("#clearWeek").onclick=()=>{state.weekly.done={},save(),render(),toast("This week's checks cleared")},$("#restore").onclick=()=>{confirm("Restore the original task lists? Your added or removed tasks will be undone.")&&(state.zones=buildDefaults(),save(),render(),toast("Original lists restored"))},setInterval(()=>{(state.daily.key!==dayKey()||state.weekly.key!==weekKey())&&render()},6e4),document.addEventListener("visibilitychange",()=>{document.hidden||render()});let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(),deferred=e,$("#installBtn").hidden=!1}),$("#installBtn").onclick=async()=>{deferred&&(deferred.prompt(),await deferred.userChoice,deferred=null,$("#installBtn").hidden=!0)},"serviceWorker"in navigator&&window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})),render()
 </script>
 </body>
 </html>

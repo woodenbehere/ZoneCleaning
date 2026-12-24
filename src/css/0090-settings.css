@@ -1,0 +1,60 @@
+/* The settings sheet */
+.sheet-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 20;
+}
+.sheet-bg.open {
+  display: flex;
+}
+.sheet {
+  background: var(--card);
+  width: 100%;
+  max-width: 640px;
+  border-radius: 20px 20px 0 0;
+  padding: 18px 18px calc(env(safe-area-inset-bottom) + 20px);
+}
+.sheet h3 {
+  margin: 0 0 12px;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.opt:last-of-type {
+  border-bottom: 0;
+}
+.opt small {
+  display: block;
+  color: var(--muted);
+}
+.opt select,
+.opt button {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.opt button.warn {
+  color: #c0392b;
+}
+.close {
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}

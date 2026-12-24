@@ -1,0 +1,56 @@
+/* The coloured zone banner and Assigned to box */
+.zonehead {
+  background: var(--zc);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.zonehead .top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.zonehead .emoji {
+  font-size: 1.8rem;
+}
+.zonehead h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+.zonehead .zn {
+  opacity: 0.85;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.assign {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.assign label {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+.assign input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  font-weight: 600;
+}
+.assign input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 400;
+}

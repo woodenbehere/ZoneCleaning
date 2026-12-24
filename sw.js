@@ -1,5 +1,6 @@
 // Bump the version when you change any file so phones pick up the update.
-const CACHE = 'zonecleaning-v1';
+const VERSION = "zonecleaning-v2";
+const CACHE = VERSION;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

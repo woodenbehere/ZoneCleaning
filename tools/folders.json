@@ -1,0 +1,10 @@
+{
+  "data": "The four zones and their chores, as written on the paper sheets",
+  "core": "Helpers, and loading and saving everything the app remembers",
+  "schedule": "When lists reset (each day, each week) and counting what's done",
+  "checklist": "Drawing the zone screen and its lists, and tapping chores",
+  "ui": "The pop-up message",
+  "edit": "Edit mode: adding and removing chores, and the Assigned to name",
+  "settings": "The settings sheet",
+  "app": "Reset at midnight, install and offline, and start-up"
+}
