@@ -1,0 +1,145 @@
+{
+ "390-dark-1-home": {
+  "caption": "First visit: Zone 1, Kitchen, nothing checked yet (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-2-bathroom": {
+  "caption": "Bathroom with the Clean windows group checked as a whole (its three sub-chores tick together) (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-3-kitchen-done": {
+  "caption": "Every Kitchen daily chore checked: the All done badge, a green dot on the tab, and the pop-up message (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-4-edit": {
+  "caption": "Edit mode: a red ✕ on every chore and an Add box under each list (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-5-settings": {
+  "caption": "The settings sheet: week start, rotate zones, clear checks, restore the lists (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-6-sample-z1": {
+  "caption": "Sample progress, Kitchen: the daily list finished, a third of the weekly chores done (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-6-sample-z2": {
+  "caption": "Sample progress, Bathroom: half the daily list, Dust partly done (the dash in its box) (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-6-sample-z3": {
+  "caption": "Sample progress, Dining / Living Room & Floors: the zone's colour follows through the banner, bar and boxes (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-6-sample-z4": {
+  "caption": "Sample progress, Outside: Feed and water the animals as a group with four sub-chores (iPhone, dark)",
+  "files": []
+ },
+ "390-light-1-home": {
+  "caption": "First visit: Zone 1, Kitchen, nothing checked yet (iPhone, light)",
+  "files": [
+   "checklist/0300",
+   "src/index.template",
+   "0010-base",
+   "0020-header",
+   "0030-summary",
+   "0040-zone-head",
+   "0050-list"
+  ]
+ },
+ "390-light-2-bathroom": {
+  "caption": "Bathroom with the Clean windows group checked as a whole (its three sub-chores tick together) (iPhone, light)",
+  "files": [
+   "checklist/0310",
+   "checklist/0330",
+   "0060-chores"
+  ]
+ },
+ "390-light-3-kitchen-done": {
+  "caption": "Every Kitchen daily chore checked: the All done badge, a green dot on the tab, and the pop-up message (iPhone, light)",
+  "files": [
+   "checklist/0340",
+   "ui/0320",
+   "0100-toast",
+   "0070-tabs"
+  ]
+ },
+ "390-light-4-edit": {
+  "caption": "Edit mode: a red ✕ on every chore and an Add box under each list (iPhone, light)",
+  "files": [
+   "edit/0400",
+   "0060-chores"
+  ]
+ },
+ "390-light-5-settings": {
+  "caption": "The settings sheet: week start, rotate zones, clear checks, restore the lists (iPhone, light)",
+  "files": [
+   "settings/0500",
+   "0090-settings"
+  ]
+ },
+ "390-light-6-sample-z1": {
+  "caption": "Sample progress, Kitchen: the daily list finished, a third of the weekly chores done (iPhone, light)",
+  "files": [
+   "schedule/0210",
+   "checklist/0300"
+  ]
+ },
+ "390-light-6-sample-z2": {
+  "caption": "Sample progress, Bathroom: half the daily list, Dust partly done (the dash in its box) (iPhone, light)",
+  "files": [
+   "schedule/0210",
+   "0060-chores"
+  ]
+ },
+ "390-light-6-sample-z3": {
+  "caption": "Sample progress, Dining / Living Room & Floors: the zone's colour follows through the banner, bar and boxes (iPhone, light)",
+  "files": [
+   "0040-zone-head",
+   "0050-list"
+  ]
+ },
+ "390-light-6-sample-z4": {
+  "caption": "Sample progress, Outside: Feed and water the animals as a group with four sub-chores (iPhone, light)",
+  "files": [
+   "data/0010",
+   "checklist/0310"
+  ]
+ },
+ "884-light-1-home": {
+  "caption": "First visit: Zone 1, Kitchen, nothing checked yet (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-2-bathroom": {
+  "caption": "Bathroom with the Clean windows group checked as a whole (its three sub-chores tick together) (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-3-kitchen-done": {
+  "caption": "Every Kitchen daily chore checked: the All done badge, a green dot on the tab, and the pop-up message (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-4-edit": {
+  "caption": "Edit mode: a red ✕ on every chore and an Add box under each list (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-5-settings": {
+  "caption": "The settings sheet: week start, rotate zones, clear checks, restore the lists (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-6-sample-z1": {
+  "caption": "Sample progress, Kitchen: the daily list finished, a third of the weekly chores done (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-6-sample-z2": {
+  "caption": "Sample progress, Bathroom: half the daily list, Dust partly done (the dash in its box) (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-6-sample-z3": {
+  "caption": "Sample progress, Dining / Living Room & Floors: the zone's colour follows through the banner, bar and boxes (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-6-sample-z4": {
+  "caption": "Sample progress, Outside: Feed and water the animals as a group with four sub-chores (Samsung unfolded, light)",
+  "files": []
+ }
+}

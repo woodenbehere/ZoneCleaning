@@ -1,0 +1,82 @@
+{
+  "parts": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "icon": "📖",
+      "blurb": "What the app does, how the code is laid out, how it's built, and how to read this book.",
+      "items": [
+        { "chapter": "welcome" },
+        { "chapter": "the-app" },
+        { "chapter": "code-layout" },
+        { "chapter": "build-and-tools" },
+        { "chapter": "javascript-primer" },
+        { "folder": "project" }
+      ]
+    },
+    {
+      "id": "zones",
+      "title": "The zones",
+      "icon": "🏠",
+      "blurb": "The four zones and their chores, how they become the app's lists, and how everything is saved.",
+      "items": [
+        { "chapter": "the-zones" },
+        { "chapter": "saved-data" },
+        { "folder": "data" },
+        { "folder": "core" }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "The checklist and its schedule",
+      "icon": "✅",
+      "blurb": "When the lists clear themselves, how progress is counted, how the screen is drawn, and what a tap does.",
+      "items": [
+        { "chapter": "the-schedule" },
+        { "chapter": "counting-progress" },
+        { "chapter": "the-checklist" },
+        { "folder": "schedule" },
+        { "folder": "checklist" },
+        { "folder": "ui" }
+      ]
+    },
+    {
+      "id": "changing",
+      "title": "Changing things",
+      "icon": "✏️",
+      "blurb": "Edit mode, the Assigned to names and rotating them, and the settings sheet.",
+      "items": [
+        { "chapter": "editing-and-settings" },
+        { "folder": "edit" },
+        { "folder": "settings" }
+      ]
+    },
+    {
+      "id": "around",
+      "title": "Around the app",
+      "icon": "📲",
+      "blurb": "Clearing at midnight, installing to the home screen, working offline, and starting up.",
+      "items": [
+        { "chapter": "install-and-offline" },
+        { "folder": "app" }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "The look",
+      "icon": "🎨",
+      "blurb": "Colours in light and dark, each zone's own colour, and every stylesheet.",
+      "items": [
+        { "chapter": "styles-and-colours" },
+        { "folder": "css" }
+      ]
+    }
+  ],
+  "appendix": [
+    { "route": "examples", "title": "Live examples", "icon": "🧪" },
+    { "route": "issues", "title": "Optimizations & corrections", "icon": "🛠️" },
+    { "route": "index", "title": "Index of every function", "icon": "🔤" },
+    { "route": "gallery", "title": "Screenshot gallery", "icon": "🖼️" },
+    { "route": "status", "title": "What's explained so far", "icon": "✅" }
+  ]
+}

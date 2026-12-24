@@ -1,0 +1,51 @@
+/* The zone tabs along the bottom */
+nav.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 6px calc(env(safe-area-inset-bottom) + 6px);
+  z-index: 5;
+}
+nav.tabs button {
+  border: 0;
+  background: transparent;
+  padding: 6px 2px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  position: relative;
+}
+nav.tabs button .e {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+nav.tabs button.active {
+  color: var(--ink);
+  background: rgba(127, 127, 127, 0.12);
+  font-weight: 600;
+}
+nav.tabs button .ring {
+  position: absolute;
+  top: 4px;
+  right: calc(50% - 22px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+nav.tabs button .ring.full {
+  background: #3aa76d;
+}
+nav.tabs button .ring.some {
+  background: #e0a23f;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zone Cleaning</title>
+<meta name="description" content="Daily and weekly zone cleaning checklist">
+<meta name="theme-color" content="#2f6f5e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Zones">
+<style>
+/*@@CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Zone Cleaning</h1>
+      <div class="date" id="date"></div>
+    </div>
+    <div class="hdr-actions">
+      <button class="iconbtn" id="installBtn" title="Install app" hidden>⬇️</button>
+      <button class="iconbtn" id="editBtn" title="Edit tasks">✏️</button>
+      <button class="iconbtn" id="setBtn" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="lbl">Today</div><div class="num" id="dayNum">0/0</div><div class="bar"><i id="dayBar"></i></div></div>
+    <div class="stat"><div class="lbl">This week</div><div class="num" id="wkNum">0/0</div><div class="bar"><i id="wkBar"></i></div></div>
+  </div>
+
+  <main id="main"></main>
+
+  <footer>
+    Parden Web Apps · <span id="appVersion">v@@VERSION@@</span> ·
+    <a href="mailto:jdparden@gmail.com?subject=Zone%20Cleaning">Email</a> ·
+    <a href="https://venmo.com/u/James-Parden" target="_blank" rel="noopener">Donate via Venmo</a>
+  </footer>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+
+<div class="sheet-bg" id="sheet">
+  <div class="sheet">
+    <h3>Settings</h3>
+    <div class="opt">
+      <div>Week starts on<small>Weekly tasks reset on this day</small></div>
+      <select id="weekStart">
+        <option value="0">Sunday</option><option value="1">Monday</option><option value="6">Saturday</option>
+      </select>
+    </div>
+    <div class="opt">
+      <div>Rotate zones<small>Each person moves to the next zone</small></div>
+      <button id="rotateBtn">Rotate</button>
+    </div>
+    <div class="opt">
+      <div>Clear today's checks<small>Unchecks all daily tasks</small></div>
+      <button id="clearDay">Clear</button>
+    </div>
+    <div class="opt">
+      <div>Clear this week's checks<small>Unchecks all weekly tasks</small></div>
+      <button id="clearWeek">Clear</button>
+    </div>
+    <div class="opt">
+      <div>Restore original lists<small>Undo any task edits</small></div>
+      <button class="warn" id="restore">Restore</button>
+    </div>
+    <button class="close" id="closeSheet">Done</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*@@JS@@*/</script>
+</body>
+</html>
