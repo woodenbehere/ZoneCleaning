@@ -2,6 +2,10 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v4 — 2026-12-27
+
+- An update to this app no longer clears the other Parden apps' offline copies. All the apps share one address (woodenbehere.github.io) and so one set of caches; the service worker now clears only this app's own old caches.
+
 ## v3 — 2026-12-24
 
 - The **Code Compendium** (`compendium/`): every line of the app explained, in 6 parts and 13 chapters (the zones, the checklist and its schedule, counting progress, edit mode and settings, and more), with 10 live examples you can edit and run, screenshots with sample progress beside the code, search, and a list of 13 problems and ideas found while writing it. It installs as its own app, with a CC seal on the zone-tiles icon.

@@ -1,6 +1,9 @@
 // Bump the version when you change any file so phones pick up the update.
-const VERSION = "zonecleaning-v3";
+const VERSION = "zonecleaning-v4";
 const CACHE = VERSION;
+/* All the Parden Web Apps share one address (woodenbehere.github.io), so they share one set of caches:
+   clear only this app's own old caches, never another app's (or a compendium's). */
+const OWN_CACHE = k => k.startsWith('zonecleaning-v');
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -9,7 +12,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => OWN_CACHE(k) && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

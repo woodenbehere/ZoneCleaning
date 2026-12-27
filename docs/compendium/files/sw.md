@@ -13,7 +13,7 @@ See [[install-and-offline|Installing, offline and start-up]].
 **Install**: save the assets in the new cache, then take over at once (`skipWaiting`) rather than waiting for every open copy of the app to close.
 
 @@ "self.addEventListener('activate'"
-**Activate**: delete every cache that isn't this version's, then take control of open pages (`clients.claim`).
+**Activate**: delete this app's own older caches (names starting `zonecleaning-v`, checked by **`OWN_CACHE`**), and take charge of open pages straight away (`clients.claim`). All the Parden Web Apps share one address, `woodenbehere.github.io`, and so one set of caches; clearing only its own means an update to this app no longer deletes the other apps' offline copies, or the Code Compendium's.
 
 @@ "// Network first"
 **Every request.** Anything but a plain fetch (`GET`) is left to the browser. So are requests for the Code Compendium, which has its own service worker.
