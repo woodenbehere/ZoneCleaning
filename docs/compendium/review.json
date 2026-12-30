@@ -1,5 +1,5 @@
 {
- ".github/workflows/check.yml::^": "49332edfeb",
+ ".github/workflows/check.yml::^": "d4840ebd6e",
  ".prettierrc.json::^": "78a09a9464",
  ".vscode/extensions.json::^": "d82ee9b360",
  ".vscode/settings.json::^": "c2fd8cad93",
